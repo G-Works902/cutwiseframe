@@ -40,7 +40,7 @@
 <header>
   <div class="inner">
     <h1>Cutwise Frame &mdash; プライバシーポリシー / Privacy Policy</h1>
-    <div class="sub">最終更新 / Last updated: 2026-11-28</div>
+    <div class="sub">最終更新 / Last updated: 2026-12-04</div>
   </div>
 </header>
 
@@ -69,7 +69,10 @@
 <p>本アプリが端末内に書き込むのは、次のものだけです。いずれも利用者の端末から外へ出ません。</p>
 <ul>
   <li><strong>利用者が保存を指示したファイル</strong>
-      （プロジェクトの <code>.cwframe</code>、切断リスト・端材の CSV、切断図の PNG）。保存先は利用者が選びます。</li>
+      （プロジェクトの <code>.cwframe</code>、切断リスト・端材・枠ごとの材料費の CSV、切断図の PNG）。保存先は利用者が選びます。
+      材料の単価・在庫の端材は、プロジェクトの中に保存します。</li>
+  <li><strong>AI 連携で書き出したプロジェクト</strong>（利用者が AI アシスタントを通じて頼んだときだけ。
+      <code>ドキュメント\Cutwise Frame</code>。3b. を参照）。</li>
   <li><strong>アプリの設定</strong>（表示言語、単位、ウィンドウの位置と大きさ、開いていたタブ、分割の位置、
       最近使ったファイルの一覧、ラベル用紙、試用の案内を出した日数）。
       <code>%APPDATA%\G-Works\CutwiseFrame\settings.ini</code> に保存します。</li>
@@ -77,7 +80,13 @@
 
 <h3>3. 利用者が開くファイル</h3>
 <p>本アプリは枠の寸法から切断計画を計算するツールです。開くファイルは、利用者が Windows の［開く］の画面で選んだ
-本アプリ自身のプロジェクト（<code>.cwframe</code>）だけで、図面や部品データを取り込む機能は持ちません。</p>
+本アプリ自身のプロジェクト（<code>.cwframe</code>）と、エクスプローラーでダブルクリックした <code>.cwframe</code>（1.1 以降）だけで、
+図面や部品データを取り込む機能は持ちません。</p>
+
+<h3>3b. AI 連携（MCP）</h3>
+<p>本アプリ（1.1 以降）には、AI アシスタント（Claude Desktop など）から切断計画の計算などを使うための補助プログラム（cutwise-frame-mcp.exe）が含まれます。このプログラムは、利用者が自分で AI アシスタントに登録したときだけ、その AI アシスタントによって同じパソコンの中で起動されます。このプログラム自身はインターネットに接続せず、G-Works を含む外部に何も送信しません。</p>
+<p>このプログラムは、AI アシスタントが渡した入力（材料名・見付け幅・定尺・在庫の端材・単価・枠の寸法と数量・切断の設定など）で計算し、その結果を同じパソコンの中でその AI アシスタントに返します。AI への答えの言葉を画面と同じにするため、本アプリの設定（<code>settings.ini</code> の表示言語）を<strong>読み取ります</strong>（書き換えません）。利用者が AI アシスタントを通じて場所を指定したときだけ、その <code>.cwframe</code> を読み、頼んだときだけプロジェクト（<code>.cwframe</code>）を <code>ドキュメント\Cutwise Frame</code> に書き出します（同じ名前のファイルは上書きしません）。<strong>AI アシスタントは、利用者とのやり取りや受け取った結果をその提供元（Claude の場合は Anthropic、ChatGPT の場合は OpenAI、Gemini の場合は Google）のサーバーへ送ることがあり、その情報はその提供元の定めに従って扱われます。</strong>G-Works はその情報を受け取りません。AI アシスタントに何を渡すかは、利用者（会社）の判断によります。</p>
+<p>このプログラムも、本アプリと同じく Microsoft Store のこのアプリ自身のライセンス（試用期間）を Windows の Store サービスから読み取ります。こちらから何かを送ることはありません。</p>
 
 <h3>4. ネットワーク・オンラインサービス</h3>
 <p>本アプリはネットワーク通信機能を持ちません。パッケージが要求する機能も
@@ -151,7 +160,10 @@ the pages it opens only when you choose them).</p>
 <p>The App writes only the following, and none of it leaves your device.</p>
 <ul>
   <li><strong>Files you ask it to save</strong> (projects as <code>.cwframe</code>,
-      the cut list and offcuts as CSV, and cutting diagrams as PNG). You choose where they go.</li>
+      the cut list, offcuts and material cost per frame as CSV, and cutting diagrams as PNG). You choose where they go.
+      Material prices and offcuts in stock are saved inside the project.</li>
+  <li><strong>Projects written through the AI connection</strong> (only when you ask through an AI assistant;
+      <code>Documents\Cutwise Frame</code>; see 3b).</li>
   <li><strong>Application settings</strong> (interface language, units, window position and size,
       the open tab, split positions, the recent-files list, the label sheet, and which trial reminders were shown),
       stored at <code>%APPDATA%\G-Works\CutwiseFrame\settings.ini</code>.</li>
@@ -160,7 +172,12 @@ the pages it opens only when you choose them).</p>
 <h3>3. Files you open</h3>
 <p>The App calculates cutting plans from frame sizes you type. The only files it opens
 are its own projects (<code>.cwframe</code>) that you pick in the standard Windows
-open dialog; it has no feature for importing drawings or part data.</p>
+open dialog or double-click in File Explorer (from version 1.1); it has no feature for importing drawings or part data.</p>
+
+<h3>3b. AI connection (MCP)</h3>
+<p>From version 1.1 the App includes a helper program (cutwise-frame-mcp.exe) that lets AI assistants such as Claude Desktop calculate cutting plans and related values. It runs only when you register it in an AI assistant yourself, started by that assistant on the same PC. The helper itself does not connect to the internet and sends nothing to anyone, G-Works included.</p>
+<p>The helper calculates with the input the AI assistant passes in (material names, face widths, stock lengths, offcuts in stock, prices, frame sizes and quantities, cutting settings ...) and returns the result to that assistant on the same PC. To answer in the same language as the App, it <strong>reads</strong> (never changes) the App's settings (the interface language in <code>settings.ini</code>). Only when you give a path through the AI assistant does it read that <code>.cwframe</code> file, and only when you ask does it write a project (<code>.cwframe</code>) into <code>Documents\Cutwise Frame</code> (never overwriting a file). <strong>The AI assistant may send your conversation and the results it receives to its provider's servers (Anthropic for Claude, OpenAI for ChatGPT, Google for Gemini), where they are handled under that provider's terms.</strong> G-Works receives none of it. What to give an AI assistant is your (your company's) decision.</p>
+<p>Like the App, the helper reads this app's own Microsoft Store licence (the trial period) from the Windows Store service. It sends nothing.</p>
 
 <h3>4. Network and online services</h3>
 <p>The App has no networking features. The only capability the package declares is
